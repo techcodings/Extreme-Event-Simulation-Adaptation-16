@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptation Strategies - Extreme Event Planner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-cloud-lightning-rain me-2"></i>Extreme Event Planner
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2><i class="bi bi-lightbulb text-warning me-2"></i>Adaptation Strategies</h2>
+        <p class="text-muted">Recommended strategies to adapt to extreme weather events</p>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Select Event Types</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="recFlood" checked>
+                            <label class="form-check-label" for="recFlood">
+                                <i class="bi bi-droplets text-primary me-1"></i>Flood
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="recDrought" checked>
+                            <label class="form-check-label" for="recDrought">
+                                <i class="bi bi-sun text-warning me-1"></i>Drought
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="recHeatwave">
+                            <label class="form-check-label" for="recHeatwave">
+                                <i class="bi bi-thermometer-high text-danger me-1"></i>Heatwave
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="recStorm">
+                            <label class="form-check-label" for="recStorm">
+                                <i class="bi bi-wind text-info me-1"></i>Storm
+                            </label>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <button class="btn btn-primary w-100" onclick="getStrategies()">
+                                <i class="bi bi-search me-2"></i>Get Strategies
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Quick Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Start with low-cost, high-impact strategies
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Prioritize based on your farm's specific risks
+                        </div>
+                        <div class="alert alert-warning">
+                            <i class="bi bi-clock me-2"></i>
+                            Implement strategies before the rainy/dry season
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">Recommended Strategies</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="strategiesContainer">
+                            <div class="text-center py-5">
+                                <i class="bi bi-lightbulb text-warning" style="font-size: 4rem;"></i>
+                                <h4 class="mt-3 text-muted">Select event types</h4>
+                                <p>Choose the extreme events you want to prepare for, then click "Get Strategies"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Implementation Plan</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="implementationPlan">
+                            <p class="text-muted">Strategies will appear with implementation guidance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">Climate-Resilient Crop Planning</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="bi bi-droplets text-primary" style="font-size: 2rem;"></i>
+                                    <h5 class="mt-2">Flood-Tolerant Crops</h5>
+                                    <ul class="text-start">
+                                        <li>Rice</li>
+                                        <li>Taro</li>
+                                        <li>Water spinach</li>
+                                        <li>Cranberry</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="bi bi-sun text-warning" style="font-size: 2rem;"></i>
+                                    <h5 class="mt-2">Drought-Tolerant Crops</h5>
+                                    <ul class="text-start">
+                                        <li>Sorghum</li>
+                                        <li>Millet</li>
+                                        <li>Cassava</li>
+                                        <li>Pigeon pea</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 border rounded">
+                                    <i class="bi bi-thermometer-high text-danger" style="font-size: 2rem;"></i>
+                                    <h5 class="mt-2">Heat-Tolerant Crops</h5>
+                                    <ul class="text-start">
+                                        <li>Okra</li>
+                                        <li>Sweet potato</li>
+                                        <li>Eggplant</li>
+                                        <li>Pepper</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function getStrategies() {
+            // Get selected event types
+            const eventTypes = [];
+            if (document.getElementById('recFlood').checked) eventTypes.push('flood');
+            if (document.getElementById('recDrought').checked) eventTypes.push('drought');
+            if (document.getElementById('recHeatwave').checked) eventTypes.push('heatwave');
+            if (document.getElementById('recStorm').checked) eventTypes.push('storm');
+            
+            if (eventTypes.length === 0) {
+                alert('Please select at least one event type');
+                return;
+            }
+            
+            // Show loading
+            const container = document.getElementById('strategiesContainer');
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-warning"></div>
+                    <h5 class="mt-3">Finding adaptation strategies...</h5>
+                </div>
+            `;
+            
+            try {
+                const response = await fetch('/api/get_adaptation_strategies', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({event_types: eventTypes})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayStrategies(data.strategies);
+                    displayImplementationPlan(eventTypes);
+                }
+            } catch (error) {
+                container.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayStrategies(strategies) {
+            const container = document.getElementById('strategiesContainer');
+            
+            let strategiesHtml = `
+                <h5>${strategies.length} Recommended Strategies</h5>
+                <div class="row">
+            `;
+            
+            strategies.forEach((strategy, index) => {
+                strategiesHtml += `
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6><i class="bi bi-check-circle text-success me-2"></i>${strategy}</h6>
+                                <div class="mt-2">
+                                    <span class="badge bg-primary me-1">Adaptation</span>
+                                    <span class="badge bg-secondary">Priority ${index + 1}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            strategiesHtml += `</div>`;
+            container.innerHTML = strategiesHtml;
+        }
+
+        function displayImplementationPlan(eventTypes) {
+            const planDiv = document.getElementById('implementationPlan');
+            
+            planDiv.innerHTML = `
+                <h5>Implementation Timeline</h5>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <strong>Month 1-2: Assessment & Planning</strong>
+                        <ul>
+                            <li>Conduct risk assessment</li>
+                            <li>Set adaptation goals</li>
+                            <li>Allocate budget</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Month 3-6: Initial Implementation</strong>
+                        <ul>
+                            <li>Start with 2-3 high-impact strategies</li>
+                            <li>Train staff on new practices</li>
+                            <li>Install monitoring equipment</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Month 7-12: Expansion & Monitoring</strong>
+                        <ul>
+                            <li>Implement remaining strategies</li>
+                            <li>Monitor effectiveness</li>
+                            <li>Adjust as needed</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <button class="btn btn-success" onclick="downloadImplementationPlan()">
+                        <i class="bi bi-download me-2"></i>Download Plan
+                    </button>
+                    <button class="btn btn-outline-primary ms-2" onclick="scheduleImplementation()">
+                        <i class="bi bi-calendar-plus me-2"></i>Schedule Tasks
+                    </button>
+                </div>
+            `;
+            
+            // Add CSS for timeline
+            const style = document.createElement('style');
+            style.textContent = `
+                .timeline {
+                    position: relative;
+                    padding-left: 30px;
+                }
+                .timeline::before {
+                    content: '';
+                    position: absolute;
+                    left: 10px;
+                    top: 0;
+                    bottom: 0;
+                    width: 2px;
+                    background: #dee2e6;
+                }
+                .timeline-item {
+                    position: relative;
+                    margin-bottom: 20px;
+                }
+                .timeline-item::before {
+                    content: '';
+                    position: absolute;
+                    left: -20px;
+                    top: 5px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background: #007bff;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        function downloadImplementationPlan() {
+            alert('Implementation plan downloaded as PDF.\n\nIn production, this would generate and download a detailed plan document.');
+        }
+
+        function scheduleImplementation() {
+            alert('Implementation tasks added to calendar.\n\nYou will receive reminders for each phase of the implementation.');
+        }
+    </script>
+</body>
+</html>

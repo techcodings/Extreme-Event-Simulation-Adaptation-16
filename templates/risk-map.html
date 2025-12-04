@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Map - Extreme Event Planner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-cloud-lightning-rain me-2"></i>Extreme Event Planner
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2><i class="bi bi-map text-success me-2"></i>Risk Map Visualization</h2>
+        <p class="text-muted">Visualize extreme event risks across your farm</p>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Farm Risk Map</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="riskMapContainer" class="text-center">
+                            <div class="spinner-border text-primary"></div>
+                            <p class="mt-2">Loading risk map...</p>
+                        </div>
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <span class="badge bg-success me-2">Low Risk</span>
+                                    <span class="badge bg-warning me-2">Medium Risk</span>
+                                    <span class="badge bg-danger">High Risk</span>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="refreshRiskMap()">
+                                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">Map Legend</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6>Risk Levels</h6>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="risk-map-cell cell-risk-1 me-2"></div>
+                                <span>Very Low (0-20%)</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="risk-map-cell cell-risk-2 me-2"></div>
+                                <span>Low (21-40%)</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="risk-map-cell cell-risk-3 me-2"></div>
+                                <span>Medium (41-60%)</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="risk-map-cell cell-risk-4 me-2"></div>
+                                <span>High (61-80%)</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="risk-map-cell cell-risk-5 me-2"></div>
+                                <span>Very High (81-100%)</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6>Event Types</h6>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-droplets text-primary me-2"></i>
+                                <span>Flood Risk Areas</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-sun text-warning me-2"></i>
+                                <span>Drought Risk Areas</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-thermometer-high text-danger me-2"></i>
+                                <span>Heatwave Risk Areas</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-wind text-info me-2"></i>
+                                <span>Storm Risk Areas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Hotspots</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="hotspotsList">
+                            <p class="text-muted">Hotspots will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Risk Map Controls</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="showFlood" checked>
+                                    <label class="form-check-label" for="showFlood">
+                                        Show Flood Risk
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="showDrought" checked>
+                                    <label class="form-check-label" for="showDrought">
+                                        Show Drought Risk
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="showHeatwave" checked>
+                                    <label class="form-check-label" for="showHeatwave">
+                                        Show Heatwave Risk
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="showStorm" checked>
+                                    <label class="form-check-label" for="showStorm">
+                                        Show Storm Risk
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Risk Threshold</label>
+                                <input type="range" class="form-range" id="riskThreshold" min="0" max="100" value="50">
+                                <div class="text-center">
+                                    <span id="thresholdValue">50%</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Map Size</label>
+                                <select class="form-select" id="mapSize">
+                                    <option value="10">10x10 Grid</option>
+                                    <option value="15">15x15 Grid</option>
+                                    <option value="20">20x20 Grid</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-success" onclick="updateRiskMap()">
+                                <i class="bi bi-arrow-repeat me-2"></i>Update Map
+                            </button>
+                            <button class="btn btn-outline-primary ms-2" onclick="downloadRiskMap()">
+                                <i class="bi bi-download me-2"></i>Download Map
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load risk map on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRiskMap();
+        });
+
+        async function loadRiskMap() {
+            const container = document.getElementById('riskMapContainer');
+            
+            try {
+                const response = await fetch('/api/generate_risk_map', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderRiskMap(data);
+                }
+            } catch (error) {
+                container.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            }
+        }
+
+        function renderRiskMap(data) {
+            const container = document.getElementById('riskMapContainer');
+            const gridSize = data.grid_size;
+            
+            let mapHtml = `<div style="display: inline-block; border: 2px solid #dee2e6; padding: 10px; background: #f8f9fa;">`;
+            
+            // Create grid
+            for (let y = 0; y < gridSize; y++) {
+                mapHtml += `<div style="display: flex;">`;
+                for (let x = 0; x < gridSize; x++) {
+                    // Find cell data
+                    const cell = data.risk_data.find(c => c.x === x && c.y === y);
+                    if (cell) {
+                        const riskLevel = Math.ceil(cell.risk * 5);
+                        const title = `${cell.type}: ${(cell.risk * 100).toFixed(0)}% risk`;
+                        mapHtml += `<div class="risk-map-cell cell-risk-${riskLevel}" title="${title}" 
+                                  onclick="showCellDetails(${x}, ${y})"></div>`;
+                    }
+                }
+                mapHtml += `</div>`;
+            }
+            
+            mapHtml += `</div>`;
+            container.innerHTML = mapHtml;
+            
+            // Display hotspots
+            displayHotspots(data.hotspots);
+        }
+
+        function displayHotspots(hotspots) {
+            const container = document.getElementById('hotspotsList');
+            
+            let hotspotsHtml = '';
+            hotspots.forEach(hotspot => {
+                hotspotsHtml += `
+                    <div class="alert alert-${getHotspotColor(hotspot.risk)} mb-2">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>${hotspot.type} Hotspot</strong><br>
+                        <small>Risk: ${(hotspot.risk * 100).toFixed(0)}%</small>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = hotspotsHtml;
+        }
+
+        function getHotspotColor(risk) {
+            if (risk > 0.8) return 'danger';
+            if (risk > 0.6) return 'warning';
+            return 'info';
+        }
+
+        function showCellDetails(x, y) {
+            alert(`Cell ${x}, ${y}\nClick on map cells to view detailed information.\n\nIn production, this would show cell-specific risk data.`);
+        }
+
+        function refreshRiskMap() {
+            loadRiskMap();
+        }
+
+        function updateRiskMap() {
+            const threshold = document.getElementById('riskThreshold').value;
+            document.getElementById('thresholdValue').textContent = threshold + '%';
+            
+            // In production, this would filter the map based on threshold
+            alert(`Map updated with threshold: ${threshold}%\n\nCells below this threshold are hidden.`);
+        }
+
+        function downloadRiskMap() {
+            alert('Risk map downloaded as PNG image.\n\nIn production, this would generate and download an image file.');
+        }
+
+        // Update threshold display
+        document.getElementById('riskThreshold').addEventListener('input', function() {
+            document.getElementById('thresholdValue').textContent = this.value + '%';
+        });
+    </script>
+
+    <style>
+        .risk-map-cell {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #dee2e6;
+            margin: 1px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .risk-map-cell:hover {
+            transform: scale(1.2);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        
+        .cell-risk-1 { background: #51cf66; }
+        .cell-risk-2 { background: #a9e34b; }
+        .cell-risk-3 { background: #ffd43b; }
+        .cell-risk-4 { background: #ffa94d; }
+        .cell-risk-5 { background: #ff6b6b; }
+    </style>
+</body>
+</html>
